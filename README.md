@@ -4,7 +4,7 @@
 
 ## Автор
 
-ФИО: Арина [Фамилия Отчество]
+ФИО: Арина Ивах Алексеевна
 GitHub: [@Liminaliia](https://github.com/Liminaliia)
 
 ## Описание
