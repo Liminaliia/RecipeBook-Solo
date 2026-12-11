@@ -32,13 +32,13 @@ namespace RecipeBook
                         ShowAll(service);
                         break;
                     case "3":
-                        Console.WriteLine("Функция ещё не реализована");
+                        UpdateDescription(service);
                         break;
                     case "4":
-                        Console.WriteLine("Функция ещё не реализована");
+                        FindByName(service);
                         break;
                     case "5":
-                        Console.WriteLine("Функция ещё не реализована");
+                        DeleteRecipe(service);
                         break;
                     case "0":
                         running = false;
@@ -60,10 +60,8 @@ namespace RecipeBook
                 Console.WriteLine("✗ Название не может быть пустым.");
                 return;
             }
-
             Console.Write("Описание приготовления: ");
             string? description = Console.ReadLine() ?? string.Empty;
-
             var recipe = service.Add(name, description);
             Console.WriteLine($"✓ Рецепт добавлен с ID {recipe.Id}.");
         }
@@ -82,6 +80,61 @@ namespace RecipeBook
                 Console.WriteLine($"{r}");
                 Console.WriteLine($"   {r.Description}");
             }
+        }
+
+        static void UpdateDescription(RecipeService service)
+        {
+            Console.Write("ID рецепта: ");
+            if (!int.TryParse(Console.ReadLine(), out int id))
+            {
+                Console.WriteLine("✗ Введите число.");
+                return;
+            }
+            Console.Write("Новое описание: ");
+            string? desc = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(desc))
+            {
+                Console.WriteLine("✗ Описание не может быть пустым.");
+                return;
+            }
+            if (service.UpdateDescription(id, desc))
+                Console.WriteLine("✓ Описание обновлено.");
+            else
+                Console.WriteLine("✗ Рецепт с таким ID не найден.");
+        }
+
+        static void FindByName(RecipeService service)
+        {
+            Console.Write("Часть названия для поиска: ");
+            string? query = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(query))
+            {
+                Console.WriteLine("✗ Пустой запрос.");
+                return;
+            }
+            var found = service.FindByName(query);
+            if (found.Count == 0)
+            {
+                Console.WriteLine("Ничего не найдено.");
+                return;
+            }
+            Console.WriteLine($"\nНайдено: {found.Count}");
+            foreach (var r in found)
+                Console.WriteLine($"{r} — {r.Description}");
+        }
+
+        static void DeleteRecipe(RecipeService service)
+        {
+            Console.Write("ID рецепта для удаления: ");
+            if (!int.TryParse(Console.ReadLine(), out int id))
+            {
+                Console.WriteLine("✗ Введите число.");
+                return;
+            }
+            if (service.Delete(id))
+                Console.WriteLine("✓ Рецепт удалён.");
+            else
+                Console.WriteLine("✗ Рецепт с таким ID не найден.");
         }
     }
 }
