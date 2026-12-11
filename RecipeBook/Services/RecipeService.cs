@@ -16,5 +16,27 @@ namespace RecipeBook.Services
         }
 
         public List<Recipe> GetAll() => new List<Recipe>(_recipes);
+
+        public bool UpdateDescription(int id, string newDescription)
+        {
+            var recipe = _recipes.Find(r => r.Id == id);
+            if (recipe == null) return false;
+            recipe.Description = newDescription;
+            return true;
+        }
+
+        public List<Recipe> FindByName(string query)
+        {
+            return _recipes.FindAll(r =>
+                r.Name.Contains(query, StringComparison.OrdinalIgnoreCase));
+        }
+
+        public bool Delete(int id)
+        {
+            var recipe = _recipes.Find(r => r.Id == id);
+            if (recipe == null) return false;
+            _recipes.Remove(recipe);
+            return true;
+        }
     }
 }
